@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flight Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="overlay">
+      <h1>Book Your Next Flight</h1>
+      <p>Fast. Simple. Affordable.</p>
+    </div>
+  </header>
+
+  <section class="search-section">
+    <form id="flightForm" class="search-form">
+      <div class="trip-toggle">
+        <button type="button" class="active" data-type="one-way">One Way</button>
+        <button type="button" data-type="round">Round Trip</button>
+        <button type="button" data-type="multi">Multi-city</button>
+      </div>
+
+      <div class="inputs">
+        <input type="text" placeholder="From" required>
+        <input type="text" placeholder="To" required>
+        <input type="date" required>
+        <input type="date" id="returnDate" style="display: none;">
+      </div>
+
+      <div class="inputs">
+        <select>
+          <option>1 Passenger</option>
+          <option>2 Passengers</option>
+          <option>3 Passengers</option>
+        </select>
+        <select>
+          <option>Economy</option>
+          <option>Business</option>
+          <option>First</option>
+        </select>
+      </div>
+
+      <button type="submit" class="search-btn">Search Flights</button>
+    </form>
+  </section>
+
+  <section class="filters">
+    <h3>Filters</h3>
+    <label><input type="checkbox" id="nonStop"> Non-stop Only</label><br>
+    <label>Max Price: ₹<span id="priceVal">10000</span></label><br>
+    <input type="range" min="1000" max="10000" value="10000" id="priceRange" />
+
+    <h4>Airlines</h4>
+    <label><input type="checkbox" class="airlineFilter" value="IndiGo"> IndiGo</label><br>
+    <label><input type="checkbox" class="airlineFilter" value="Air India"> Air India</label><br>
+  </section>
+
+  <section class="results">
+    <div class="sort-options">
+      <label for="sortSelect">Sort by:</label>
+      <select id="sortSelect">
+        <option value="priceLow">Price: Low to High</option>
+        <option value="priceHigh">Price: High to Low</option>
+        <option value="duration">Duration</option>
+      </select>
+    </div>
+    <div id="searchResults"></div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
